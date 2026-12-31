@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b63">
+<title>MedWords | إنجليزي الطب</title>
+<style>
+:root{--green:#176b63;--mint:#e7f5f1;--ink:#18312f;--muted:#637875;--paper:#f7fbfa;--gold:#f0b84b;--white:#fff}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+header{background:linear-gradient(135deg,#176b63,#239487);color:white;padding:26px 18px 30px;border-radius:0 0 26px 26px}
+.wrap{max-width:900px;margin:auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:.3px}.pill{background:#ffffff25;border:1px solid #ffffff50;padding:5px 10px;border-radius:30px;font-size:.85rem}
+h1{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.25;margin:22px 0 8px}header p{margin:0;opacity:.92}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-18px;position:relative}
+.stat{background:white;padding:13px 8px;border-radius:16px;text-align:center;box-shadow:0 5px 20px #1233}.stat strong{display:block;font-size:1.35rem;color:var(--green)}.stat span{font-size:.82rem;color:var(--muted)}
+nav{display:flex;gap:8px;overflow:auto;padding:20px 0 10px}
+nav button{white-space:nowrap;border:0;border-radius:30px;padding:10px 15px;background:#e7efed;color:var(--ink);font:inherit;cursor:pointer}
+nav button.active{background:var(--green);color:white}
+.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid #e1ece9;border-radius:20px;padding:20px;margin:12px 0;box-shadow:0 5px 18px #193a3308}
+.eyebrow{font-size:.82rem;color:var(--green);font-weight:750}.word{font-size:2rem;font-weight:850;direction:ltr;text-align:right;line-height:1.25;margin:8px 0}.pron{color:var(--muted);direction:ltr;text-align:right;font-size:.95rem}
+.meaning{font-size:1.2rem;font-weight:750;margin:10px 0}.example{background:var(--mint);padding:12px 14px;border-radius:12px;margin-top:12px;direction:ltr;text-align:left}
+.btn{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}.btn.secondary{background:#e7efed;color:var(--ink)}.btn.gold{background:var(--gold);color:#33270b}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.progress{height:8px;background:#e6eeec;border-radius:9px;overflow:hidden;margin:10px 0 16px}.progress div{height:100%;background:var(--green);width:0;transition:width .2s}
+.options{display:grid;gap:9px;margin-top:14px}.option{background:white;border:1px solid #d7e5e1;border-radius:12px;padding:12px;text-align:right;font:inherit;cursor:pointer}.option:disabled{cursor:default}.option.correct{background:#e0f5e9;border-color:#55a878}.option.wrong{background:#fff0ed;border-color:#e28a7b}
+.feedback{font-weight:700;margin-top:12px;min-height:1.5em}.small{font-size:.9rem;color:var(--muted)}.section-title{margin:10px 0 4px;font-size:1.35rem}
+.wordrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf2f0}.wordrow:last-child{border-bottom:0}.wordrow b{direction:ltr;display:block}.wordrow span{display:block;color:var(--muted);font-size:.9rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:28px 10px 35px}
+@media(min-width:650px){.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{padding:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><div class="brand">🩺 MedWords</div><div class="pill">نسختك الطبية الأولى</div></div>
+<h1>الإنجليزي الطبي، كلمة كل يوم.</h1>
+<p>افهمي المصطلح، اختبري نفسك، واجمعي نقاطك خطوة بخطوة.</p>
+</div></header>
+<main class="wrap">
+<div class="stats">
+<div class="stat"><strong id="streak">0</strong><span>أيام إنجاز متتالية</span></div>
+<div class="stat"><strong id="points">0</strong><span>نقطة</span></div>
+<div class="stat"><strong id="learned">0</strong><span>كلمة أتقنتِها</span></div>
+</div>
+<nav>
+<button class="active" data-tab="today">🌞 تحدي اليوم</button>
+<button data-tab="words">📚 الكلمات</button>
+<button data-tab="quiz">🧠 اختبريني</button>
+<button data-tab="progress">🏆 تقدمي</button>
+</nav>
+<section class="panel active" id="today">
+<div class="card">
+<div class="eyebrow" id="todayLabel">كلمة اليوم</div>
+<div class="word" id="dailyWord">Cell</div>
+<div class="pron" id="dailyPron">/sel/</div>
+<div class="meaning" id="dailyMeaning">خلية</div>
+<div id="dailyExplain">أصغر وحدة حية تكوّن أنسجة الجسم.</div>
+<div class="example"><b>Example</b><br><span id="dailyExample">The cell contains a nucleus.</span><br><span id="dailyTranslation" style="direction:rtl;display:block;text-align:right;margin-top:6px">تحتوي الخلية على نواة.</span></div>
+<div class="actions"><button class="btn" id="knowBtn">عرفت الكلمة ✓</button><button class="btn secondary" id="speakBtn">🔊 اسمعي النطق</button><button class="btn secondary" id="nextWordBtn">كلمة أخرى</button></div>
+<p class="small" id="dailyMsg">كل يوم هتظهر كلمة مختلفة حسب تاريخ اليوم. تقدّمك محفوظ على نفس الجهاز والمتصفح.</p>
+</div>
+<div class="card"><h2 class="section-title">🎯 تحدي سريع</h2><p id="miniQuestion">ماذا تعني Cell؟</p><div class="options" id="miniOptions"></div><div class="feedback" id="miniFeedback"></div></div>
+</section>
+<section class="panel" id="words">
+<div class="card"><h2 class="section-title">📚 قاموس البداية</h2><p class="small">مصطلحات أساسية مناسبة لبداية دراسة الطب. اضغطي على 🔊 لسماع النطق التقريبي.</p><div id="wordList"></div></div>
+</section>
+<section class="panel" id="quiz">
+<div class="card"><div class="eyebrow">اختبار من 5 أسئلة</div><h2 class="section-title" id="quizTitle">جاهزة للتحدي؟</h2><p id="quizPrompt">اختاري المعنى الصحيح للمصطلح الإنجليزي.</p><div class="progress"><div id="quizProgress"></div></div><div class="word" id="quizWord">Cell</div><div class="options" id="quizOptions"></div><div class="feedback" id="quizFeedback"></div><div class="actions"><button class="btn" id="startQuiz">ابدئي الاختبار</button><button class="btn secondary" id="nextQuestion" style="display:none">السؤال التالي</button></div></div>
+</section>
+<section class="panel" id="progress">
+<div class="card"><h2 class="section-title">🏆 تقدّمك</h2><p>كل خطوة صغيرة بتبني حصيلتك الطبية.</p><div class="two"><div class="card"><div class="eyebrow">الكلمات التي أتقنتِها</div><div class="word" id="masteredCount">0</div><p class="small">علّمي الكلمة بأنها معروفة من صفحة تحدي اليوم.</p></div><div class="card"><div class="eyebrow">مجموع النقاط</div><div class="word" id="pointsCount">0</div><p class="small">نقطة للكلمة التي تتقنينها، ونقاط للإجابات الصحيحة.</p></div></div><button class="btn secondary" id="resetBtn">إعادة ضبط التقدم</button><p class="small">ملاحظة: التقدم محفوظ محليًا في المتصفح، وقد لا ينتقل بين الموبايل والتابلت.</p></div>
+</section>
+</main>
+<footer>MedWords · تعلّمي على مهلك، كلمة وراء كلمة 💚<br>المعاني تعليمية مبسطة وليست بديلًا عن مرجعك الدراسي.</footer>
+<script>
+const words = [
+{en:"Cell",pron:"/sel/",ar:"خلية",explain:"أصغر وحدة حية تكوّن أنسجة الجسم.",example:"The cell contains a nucleus.",trans:"تحتوي الخلية على نواة."},
+{en:"Tissue",pron:"/TISH-oo/",ar:"نسيج",explain:"مجموعة من الخلايا المتشابهة تعمل معًا.",example:"Muscle tissue helps the body move.",trans:"يساعد النسيج العضلي الجسم على الحركة."},
+{en:"Organ",pron:"/OR-gən/",ar:"عضو",explain:"جزء من الجسم يتكوّن من أنسجة ويؤدي وظيفة محددة.",example:"The heart is an organ.",trans:"القلب عضو."},
+{en:"Nucleus",pron:"/NOO-klee-us/",ar:"نواة",explain:"جزء من الخلية يحتوي على معظم مادتها الوراثية.",example:"The nucleus contains DNA.",trans:"تحتوي النواة على الحمض النووي."},
+{en:"Blood",pron:"/blud/",ar:"دم",explain:"سائل ينقل الأكسجين والمواد المختلفة في الجسم.",example:"Blood carries oxygen.",trans:"ينقل الدم الأكسجين."},
+{en:"Artery",pron:"/AR-tuh-ree/",ar:"شريان",explain:"وعاء دموي ينقل الدم بعيدًا عن القلب.",example:"An artery carries blood away from the heart.",trans:"ينقل الشريان الدم بعيدًا عن القلب."},
+{en:"Vein",pron:"/vayn/",ar:"وريد",explain:"وعاء دموي يعيد الدم إلى القلب.",example:"A vein returns blood to the heart.",trans:"يعيد الوريد الدم إلى القلب."},
+{en:"Nerve",pron:"/nerv/",ar:"عصب",explain:"تركيب ينقل الإشارات بين الجهاز العصبي وأجزاء الجسم.",example:"The nerve carries signals.",trans:"ينقل العصب الإشارات."},
+{en:"Bone",pron:"/bohn/",ar:"عظم",explain:"نسيج صلب يدعم الجسم ويحمي بعض الأعضاء.",example:"The femur is a bone.",trans:"عظم الفخذ أحد العظام."},
+{en:"Muscle",pron:"/MUS-əl/",ar:"عضلة",explain:"نسيج يستطيع الانقباض ويساعد على الحركة.",example:"The muscle contracts.",trans:"تنقبض العضلة."},
+{en:"Lung",pron:"/lung/",ar:"رئة",explain:"عضو أساسي لتبادل الغازات أثناء التنفس.",example:"The lungs take in oxygen.",trans:"تأخذ الرئتان الأكسجين."},
+{en:"Heart",pron:"/hart/",ar:"قلب",explain:"عضو عضلي يضخ الدم إلى أنحاء الجسم.",example:"The heart pumps blood.",trans:"يضخ القلب الدم."},
+{en:"Kidney",pron:"/KID-nee/",ar:"كلية",explain:"عضو يساعد على ترشيح الدم وتكوين البول.",example:"The kidney filters blood.",trans:"ترشّح الكلية الدم."},
+{en:"Liver",pron:"/LIV-er/",ar:"كبد",explain:"عضو يؤدي وظائف منها معالجة المغذيات وإنتاج الصفراء.",example:"The liver produces bile.",trans:"ينتج الكبد العصارة الصفراوية."},
+{en:"Symptom",pron:"/SIMP-təm/",ar:"عَرَض",explain:"شيء يشعر به المريض ويصفه، مثل الألم أو الغثيان.",example:"Pain is a symptom.",trans:"الألم عَرَض."},
+{en:"Diagnosis",pron:"/dy-əg-NOH-sis/",ar:"تشخيص",explain:"تحديد المرض أو الحالة بناءً على المعلومات والفحوصات.",example:"The doctor made a diagnosis.",trans:"وضع الطبيب تشخيصًا."},
+{en:"Treatment",pron:"/TREET-mənt/",ar:"علاج",explain:"وسيلة تُستخدم للتعامل مع مرض أو حالة صحية.",example:"The treatment reduced the symptoms.",trans:"قلّل العلاج الأعراض."},
+{en:"Inflammation",pron:"/in-flə-MAY-shən/",ar:"التهاب",explain:"استجابة من الجسم قد تسبب احمرارًا أو حرارة أو تورمًا أو ألمًا.",example:"Inflammation can cause swelling.",trans:"قد يسبب الالتهاب تورمًا."},
+{en:"Infection",pron:"/in-FEK-shən/",ar:"عدوى",explain:"دخول وتكاثر كائنات ممرضة في الجسم.",example:"Some infections are caused by bacteria.",trans:"تسبب بعض البكتيريا العدوى."},
+{en:"Dose",pron:"/dohs/",ar:"جرعة",explain:"كمية الدواء التي تؤخذ في مرة أو وفق نظام محدد.",example:"Follow the prescribed dose.",trans:"اتبعي الجرعة الموصوفة."},
+{en:"Respiration",pron:"/res-pə-RAY-shən/",ar:"تنفّس",explain:"عملية تبادل الغازات المرتبطة بأخذ الأكسجين والتخلص من ثاني أكسيد الكربون.",example:"Respiration supplies oxygen to the body.",trans:"يوفر التنفس الأكسجين للجسم."},
+{en:"Oxygen",pron:"/OK-si-jən/",ar:"أكسجين",explain:"غاز تحتاجه الخلايا لإنتاج الطاقة بكفاءة.",example:"Cells need oxygen.",trans:"تحتاج الخلايا إلى الأكسجين."},
+{en:"Plasma",pron:"/PLAZ-mə/",ar:"بلازما الدم",explain:"الجزء السائل من الدم الذي تحمل فيه خلايا الدم ومواد مذابة.",example:"Plasma is the liquid part of blood.",trans:"البلازما هي الجزء السائل من الدم."},
+{en:"Antibody",pron:"/AN-tee-bod-ee/",ar:"جسم مضاد",explain:"بروتين مناعي يتعرف على هدف محدد مثل جزء من ممرض.",example:"An antibody binds to a specific antigen.",trans:"يرتبط الجسم المضاد بمستضد محدد."},
+{en:"Bacteria",pron:"/bak-TEER-ee-ə/",ar:"بكتيريا",explain:"كائنات دقيقة وحيدة الخلية، وبعضها قد يسبب المرض.",example:"Some bacteria are helpful.",trans:"بعض البكتيريا نافعة."},
+{en:"Dose",pron:"/dohs/",ar:"جرعة",explain:"كمية الدواء التي تؤخذ في مرة أو وفق نظام محدد.",example:"Check the dose on the prescription.",trans:"تحققي من الجرعة في الوصفة."}
+];
+const $=id=>document.getElementById(id);
+const todayKey=new Date().toISOString().slice(0,10);
+let state={points:0,mastered:[],doneDays:[],lastDay:"",dailyIndex:0};
+try{state={...state,...JSON.parse(localStorage.getItem("medwordsState")||"{}")}}catch(e){}
+function save(){localStorage.setItem("medwordsState",JSON.stringify(state));renderStats()}
+function dayIndex(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)%words.length}
+function currentWord(){return words[(dayIndex()+state.dailyIndex)%words.length]}
+function renderStats(){$("points").textContent=state.points||0;$("learned").textContent=state.mastered.length;$("masteredCount").textContent=state.mastered.length;$("pointsCount").textContent=state.points||0;let streak=0;let d=new Date();for(let i=0;i<365;i++){let key=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i).toISOString().slice(0,10);if((state.doneDays||[]).includes(key))streak++;else if(i===0)continue;else break;}$("streak").textContent=streak}
+function renderDaily(){const w=currentWord();$("dailyWord").textContent=w.en;$("dailyPron").textContent=w.pron;$("dailyMeaning").textContent=w.ar;$("dailyExplain").textContent=w.explain;$("dailyExample").textContent=w.example;$("dailyTranslation").textContent=w.trans;$("todayLabel").textContent="كلمة اليوم · "+new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});$("knowBtn").textContent=state.mastered.includes(w.en)?"أتقنتِ الكلمة ✓":"عرفت الكلمة ✓";renderMini()}
+function speak(word){if("speechSynthesis" in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(word);u.lang="en-US";speechSynthesis.speak(u)}else alert("خاصية النطق غير مدعومة في هذا المتصفح.")}
+function renderMini(){let w=currentWord();$("miniQuestion").textContent="ماذا تعني كلمة "+w.en+"؟";let choices=[w.ar];while(choices.length<4){let x=words[Math.floor(Math.random()*words.length)].ar;if(!choices.includes(x))choices.push(x)}choices.sort(()=>Math.random()-.5);$("miniOptions").innerHTML="";$("miniFeedback").textContent="";choices.forEach(c=>{let b=document.createElement("button");b.className="option";b.textContent=c;b.onclick=()=>{[...$("miniOptions").children].forEach(x=>x.disabled=true);if(c===w.ar){b.classList.add("correct");$("miniFeedback").textContent="إجابة صحيحة! +5 نقاط 🎉";state.points+=5;state.doneDays=[...new Set([...(state.doneDays||[]),todayKey])];save()}else{b.classList.add("wrong");$("miniFeedback").textContent="الإجابة الصحيحة: "+w.ar} };$("miniOptions").appendChild(b)})}
+function renderWords(){$("wordList").innerHTML="";words.forEach(w=>{let row=document.createElement("div");row.className="wordrow";let info=document.createElement("div");info.innerHTML="<b>"+w.en+"</b><span>"+w.ar+" · "+w.explain+"</span>";let btn=document.createElement("button");btn.className="btn secondary";btn.textContent="🔊";btn.setAttribute("aria-label","استمع إلى "+w.en);btn.onclick=()=>speak(w.en);row.append(info,btn);$("wordList").appendChild(row)})}
+["today","words","quiz","progress"].forEach(t=>document.querySelector('[data-tab="'+t+'"]').addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===t))}));
+$("knowBtn").onclick=()=>{let w=currentWord();if(!state.mastered.includes(w.en)){state.mastered.push(w.en);state.points+=3;state.doneDays=[...new Set([...(state.doneDays||[]),todayKey])];save();renderDaily()}};
+$("speakBtn").onclick=()=>speak(currentWord().en);
+$("nextWordBtn").onclick=()=>{state.dailyIndex=(state.dailyIndex+1)%words.length;save();renderDaily()};
+let qlist=[],qidx=0,score=0,answered=false;
+function startQuiz(){qlist=[...words].sort(()=>Math.random()-.5).slice(0,5);qidx=0;score=0;answered=false;$("startQuiz").style.display="none";$("nextQuestion").style.display="none";showQuestion()}
+function showQuestion(){answered=false;let w=qlist[qidx];$("quizTitle").textContent="السؤال "+(qidx+1)+" من 5";$("quizPrompt").textContent="اختاري المعنى الصحيح للمصطلح."; $("quizWord").textContent=w.en;$("quizFeedback").textContent="";$("quizProgress").style.width=(qidx/5*100)+"%";let opts=[w.ar];while(opts.length<4){let x=words[Math.floor(Math.random()*words.length)].ar;if(!opts.includes(x))opts.push(x)}opts.sort(()=>Math.random()-.5);$("quizOptions").innerHTML="";opts.forEach(c=>{let b=document.createElement("button");b.className="option";b.textContent=c;b.onclick=()=>{if(answered)return;answered=true;[...$("quizOptions").children].forEach(x=>x.disabled=true);if(c===w.ar){b.classList.add("correct");$("quizFeedback").textContent="صح! +5 نقاط";score++;state.points+=5;state.doneDays=[...new Set([...(state.doneDays||[]),todayKey])];save()}else{b.classList.add("wrong");$("quizFeedback").textContent="الصحيح: "+w.ar;[...$("quizOptions").children].find(x=>x.textContent===w.ar)?.classList.add("correct")} $("nextQuestion").style.display="inline-block";$("nextQuestion").textContent=qidx===4?"عرض النتيجة":"السؤال التالي"};$("quizOptions").appendChild(b)})}
+$("startQuiz").onclick=startQuiz;
+$("nextQuestion").onclick=()=>{if(qidx<4){qidx++;showQuestion()}else{$("quizTitle").textContent="نتيجتك: "+score+"/5";$("quizPrompt").textContent=score>=4?"ممتاز! استمري على نفس الإيقاع.":"بداية جيدة، راجعي الكلمات وجربي مرة أخرى."; $("quizWord").textContent="🎉";$("quizOptions").innerHTML="";$("quizFeedback").textContent="";$("quizProgress").style.width="100%";$("nextQuestion").style.display="none";$("startQuiz").style.display="inline-block";$("startQuiz").textContent="اختبار جديد"}};
+$("resetBtn").onclick=()=>{if(confirm("متأكدة إنك عايزة تمسحي كل التقدم؟")){state={points:0,mastered:[],doneDays:[],lastDay:"",dailyIndex:0};save();renderDaily()}};
+renderStats();renderDaily();renderWords();
+</script>
+</body></html>
